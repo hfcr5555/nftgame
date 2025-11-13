@@ -1,0 +1,59 @@
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  background: #f8f8f8;
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+.splash-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+}
+
+.splash-bear {
+  width: 120px;
+  height: auto;
+  margin-bottom: 10px;
+  user-select: none;
+}
+
+.splash-text {
+  font-size: 18px;
+  color: #333;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.main-screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  background: #fff;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+button {
+  margin-top: 16px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-weight: bold;
+  background: linear-gradient(45deg, #ffd54f, #ffa000);
+  color: #222;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+button:active {
+  transform: scale(0.97);
+}

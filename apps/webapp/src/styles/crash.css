@@ -1,0 +1,166 @@
+.crash {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 12px 14px;
+}
+
+/* HUD */
+.crash__hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.hud-pill {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(6px);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a3e635;
+  font-weight: 600;
+  font-size: 13px;
+  box-shadow: 0 2px 10px rgba(0,0,0,.25);
+}
+.hud-pill .dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #22c55e;
+}
+
+/* История */
+.crash__history {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  min-height: 28px;
+}
+.chip {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  color: #fff;
+  background: #0f172a;
+  box-shadow: inset 0 0 0 1px rgba(148,163,184,.25);
+}
+.chip--low  { background: #0f172a; color:#e2e8f0; }
+.chip--mid  { background: linear-gradient(90deg,#0ea5e9,#2563eb); }
+.chip--high { background: linear-gradient(90deg,#f59e0b,#ef4444); }
+
+/* Сцена */
+.crash__stage {
+  position: relative;
+  border-radius: 18px;
+  background: #0b1220;
+  overflow: hidden;
+  height: 300px; /* высота мобильной сцены */
+  box-shadow: 0 8px 30px rgba(0,0,0,.35), inset 0 0 0 1px rgba(148,163,184,.1);
+}
+
+.stage-gif {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: auto;
+  filter: saturate(1.05) brightness(.95);
+  pointer-events: none;
+}
+
+.stage-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 50% 90%, rgba(2,6,23,.85) 0%, rgba(2,6,23,1) 60%),
+    linear-gradient(180deg, rgba(2,6,23,0) 0%, rgba(2,6,23,.65) 100%);
+  pointer-events: none;
+}
+
+/* Статус по центру */
+.stage-status {
+  position: absolute;
+  left: 50%; top: 50%;
+  transform: translate(-50%,-50%);
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: .2px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.35);
+  backdrop-filter: blur(8px);
+}
+.stage-status--waiting {
+  color: #93c5fd;
+  background: rgba(30,58,138,.45);
+  box-shadow: inset 0 0 0 1px rgba(147,197,253,.25), 0 6px 18px rgba(59,130,246,.25);
+}
+.stage-status--live {
+  color: #e2e8f0;
+  background: linear-gradient(90deg, rgba(14,165,233,.5), rgba(37,99,235,.5));
+  box-shadow: inset 0 0 0 1px rgba(148,163,184,.25), 0 8px 22px rgba(56,189,248,.35);
+}
+.stage-status--crashed {
+  color: #fecaca;
+  background: rgba(127,29,29,.55);
+  box-shadow: inset 0 0 0 1px rgba(248,113,113,.25), 0 8px 22px rgba(239,68,68,.35);
+}
+
+/* Ракета (GIF). Двигается только transform, без left/top */
+.rocket-img {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  transform: translate3d(6%, 78%, 0); /* стартовая позиция */
+  will-change: transform;
+  filter: drop-shadow(0 4px 10px rgba(56,189,248,.5));
+  pointer-events: none;
+}
+.rocket--fly { animation: rocketFloat .8s ease-in-out infinite; }
+@keyframes rocketFloat {
+  0%,100% { transform: translate3d(var(--x, 0), var(--y, 0), 0) }
+  50%     { transform: translate3d(var(--x, 0), calc(var(--y, 0) + 1.5%), 0) }
+}
+.rocket--boom { filter: drop-shadow(0 6px 18px rgba(239,68,68,.65)); }
+
+/* Панель ставок */
+.crash__panel {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 10px 6px 0;
+}
+.bet-input {
+  height: 44px;
+  width: 100%;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 0;
+  outline: none;
+  color: #e5e7eb;
+  background: #101827;
+  box-shadow: inset 0 0 0 1px rgba(148,163,184,.12);
+  font-size: 15px;
+}
+.bet-input::placeholder { color:#64748b; }
+.btn-primary {
+  height: 46px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  color: #fff;
+  background: linear-gradient(90deg,#2563eb,#0ea5e9);
+  box-shadow: 0 10px 24px rgba(14,165,233,.35);
+  cursor: pointer;
+}
+.btn-primary:active { transform: translateY(1px); }
